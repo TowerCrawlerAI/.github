@@ -1,0 +1,63 @@
+name: Agent task
+description: A unit of work for a cloud/local agent — branch → PR → /code-review → merge.
+title: "[agent-task]: "
+labels: ["agent-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The issue body **is the agent's brief** (see `wiki/operationalize/60-pipeline-and-agents.md` §3).
+        Fill every field — vague issues are **not** agent-ready.
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What outcome must exist when this is done? One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Repo + files to touch
+      description: The repo and the specific files/directories in scope.
+    validations:
+      required: true
+  - type: textarea
+    id: seam
+    attributes:
+      label: Current seam
+      description: How the code works today at the point of change (the existing function, contract, or behavior).
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: Target shape
+      description: The intended end state — structure, contract, behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: >
+        How the change is verified through **behavior, not shape**. Name the contract/level
+        (e.g. Loom WS/JSONL, Shuttle stores, the engine skein).
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: The checklist a reviewer uses to confirm the work is done.
+    validations:
+      required: true
+  - type: checkboxes
+    id: contract
+    attributes:
+      label: Agent contract (the agent confirms these)
+      options:
+        - label: Branch from `main` (`feat/<issue#>-slug`); never commit to `main`.
+        - label: Tests verify behavior, not shape; run lint + tests green locally before opening the PR.
+        - label: PR says `Closes #<issue>`; `/code-review` on the diff is the merge gate.
+        - label: Build/test against emulators only — never real credentials, no service-account JSON committed.
